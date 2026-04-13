@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Niza Birthday Journey 🎂</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: Consolas, "Courier New", monospace;
+    background: linear-gradient(135deg, #ff3b30, #ff6b6b, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+  }
+
+  .box {
+    max-width: 500px;
+    padding: 20px;
+  }
+
+  button {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: white;
+    color: #ff3b30;
+    font-weight: bold;
+    font-family: Consolas;
+    margin-top: 15px;
+  }
+
+  .hidden { display: none; }
+
+  .card {
+    background: white;
+    color: #ff3b30;
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 20px;
+  }
+
+  .cake {
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .cake.bloom {
+    transform: scale(1.4);
+  }
+
+  .page {
+    display: none;
+  }
+
+  .active {
+    display: block;
+  }
+
+  .emoji {
+    font-size: 40px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <!-- 🧠 PAGE 1 -->
+  <div class="page active" id="p1">
+    <div class="emoji">💻</div>
+    <h2>System Loading for Niza...</h2>
+    <p>Click to continue</p>
+    <button onclick="nextPage()">CLICK 1</button>
+  </div>
+
+  <!-- 💖 PAGE 2 -->
+  <div class="page" id="p2">
+    <div class="emoji">💖</div>
+    <h2>Memory Found...</h2>
+    <p>Something special is being prepared</p>
+    <button onclick="nextPage()">CLICK 2</button>
+  </div>
+
+  <!-- 🎁 PAGE 3 -->
+  <div class="page" id="p3">
+    <div class="emoji">🎁</div>
+    <h2>Unlocking Gift...</h2>
+    <p>Almost there...</p>
+    <button onclick="nextPage()">CLICK 3</button>
+  </div>
+
+  <!-- 🌸 PAGE 4 -->
+  <div class="page" id="p4">
+    <div class="emoji">🌸</div>
+    <h2>Final Preparation...</h2>
+    <p>The surprise is near</p>
+    <button onclick="nextPage()">CLICK 4</button>
+  </div>
+
+  <!-- 🎉 PAGE 5 -->
+  <div class="page" id="p5">
+    <div class="emoji">🎉</div>
+    <h2>System Ready</h2>
+    <p>One last click to reveal surprise</p>
+    <button onclick="showCake()">CLICK 5</button>
+  </div>
+
+  <!-- 🎂 CAKE -->
+  <div class="page" id="cakePage">
+    <div class="emoji">🎂</div>
+    <h2>Tap the cake to bloom</h2>
+
+    <div class="cake" id="cake" onclick="bloom()">🎂</div>
+
+    <p id="text">Tap 5 times 🌸</p>
+  </div>
+
+  <!-- 💌 FINAL -->
+  <div class="page" id="final">
+    <div class="card">
+      <h2>🎉 Happy Birthday Niza 🎉</h2>
+      <p>
+        Dear Niza ❤️<br><br>
+
+        This journey was made just for you ✨<br><br>
+
+        You are special, kind, and amazing 🌸<br>
+        I hope this little game makes you smile 😊<br><br>
+
+        May your life be full of happiness ❤️<br>
+        May your dreams come true 🌟<br>
+        And may you always shine 💖<br><br>
+
+        — Someone who made this for you 💌
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+let page = 1;
+let bloomCount = 0;
+
+function nextPage() {
+  document.getElementById("p" + page).classList.remove("active");
+  page++;
+  document.getElementById("p" + page).classList.add("active");
+}
+
+function showCake() {
+  document.getElementById("p5").classList.remove("active");
+  document.getElementById("cakePage").classList.add("active");
+}
+
+function bloom() {
+  if (bloomCount >= 5) return;
+
+  bloomCount++;
+
+  let cake = document.getElementById("cake");
+  cake.classList.add("bloom");
+
+  setTimeout(() => cake.classList.remove("bloom"), 200);
+
+  document.getElementById("text").innerText =
+    "Blooming... " + bloomCount + " / 5 🌸";
+
+  if (bloomCount === 5) {
+    setTimeout(() => {
+      document.getElementById("cakePage").classList.remove("active");
+      document.getElementById("final").classList.add("active");
+    }, 500);
+  }
+}
+
+</script>
+
+</body>
+</html>
